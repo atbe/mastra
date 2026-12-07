@@ -400,6 +400,27 @@ const agent = new Agent({
 })
 ```
 
+### Example: Inference.net
+
+For a hosted OpenAI-compatible provider such as [Inference.net](https://inference.net/), pass the endpoint `url` and `apiKey` alongside an `id` in `provider/model` form:
+
+```typescript title="src/mastra/agents/my-agent.ts"
+import { Agent } from "@mastra/core/agent";
+
+const agent = new Agent({
+  id: "my-agent",
+  name: "My Agent",
+  instructions: "You are a helpful assistant",
+  model: {
+    id: "inference/deepseek-v4.1-flash-1017",
+    url: "https://api.inference.net/v1",
+    apiKey: process.env.INFERENCE_API_KEY
+  }
+})
+```
+
+See the [Inference.net model catalog](https://inference.net/models/) for current model IDs.
+
 ### Select the OpenAI Responses API
 
 Custom `url` endpoints use the OpenAI Chat Completions API by default. If your endpoint exposes the OpenAI Responses API (`/v1/responses`) — for example to combine function tools with reasoning models on gateways that require it — set `api: "responses"`.
